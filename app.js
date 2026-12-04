@@ -298,6 +298,7 @@
     openCustomizeBtn: document.getElementById("openCustomizeBtn"),
     customizeDrawer: document.getElementById("customizeDrawer"),
     closeCustomizeBtn: document.getElementById("closeCustomizeBtn"),
+    exportDataBtn: document.getElementById("exportDataBtn"),
     saveCustomizeBtn: document.getElementById("saveCustomizeBtn"),
     resetDefaultsBtn: document.getElementById("resetDefaultsBtn"),
     inputNumLeft: document.getElementById("inputNumLeft"),
@@ -874,6 +875,53 @@
 
     els.customizeDrawer.hidden = true;
   });
+
+  if (els.exportDataBtn) {
+    els.exportDataBtn.addEventListener("click", () => {
+      appState.letter.numLeft = els.inputNumLeft.value.trim() || "09";
+      appState.letter.numRight = els.inputNumRight.value.trim() || "02";
+      appState.letter.salutation = els.inputSalutation.value;
+      appState.letter.body = els.inputNoteBody.value;
+      appState.letter.sign = els.inputNoteSign.value;
+      appState.letter.madeBy = els.inputMadeBy.value;
+      appState.letter.tags = els.inputTags.map((inp) => inp.value.trim() || "memory");
+      applyCurrentSongFormToState();
+      saveStateToStorage(appState);
+
+      const exported = {
+        letter: clone(appState.letter),
+        songs: appState.songs.map((s) => {
+          const copy = clone(s);
+          if (copy.audioName) {
+            copy.audioSrc = "./" + encodeURIComponent(copy.audioName);
+          } else if (copy.audioSrc && copy.audioSrc.startsWith("blob:")) {
+            copy.audioSrc = "";
+          }
+          delete copy.hasStoredAudio;
+          return copy;
+        })
+      };
+
+      const fileContent =
+        "/**\n * Exported custom Love Letter Zine data\n */\n\n" +
+        "window.LOVE_ZINE_DEFAULTS = " +
+        JSON.stringify(exported, null, 2) +
+        ";\n\n" +
+        "window.LOVE_ZINE_FALLBACK_PHOTOS = " +
+        JSON.stringify(window.LOVE_ZINE_FALLBACK_PHOTOS, null, 2) +
+        ";\n";
+
+      const blob = new Blob([fileContent], { type: "application/javascript;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.js";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+  }
 
   els.resetDefaultsBtn.addEventListener("click", async () => {
     localStorage.removeItem(STORAGE_KEY);
