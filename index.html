@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Too Devine To Just Be [ MINE ] — Love Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="top-utility">
+    <div class="utility-left">
+      <button id="scrollToMusicBtn" class="utility-pill" type="button" title="ไปยังเครื่องเล่นแผ่นเสียง">
+        <span class="pulse-dot" id="utilityPlayingDot"></span>
+        <span id="utilityTrackText">♪ Tap to play music</span>
+      </button>
+    </div>
+    <div class="utility-right">
+      <button id="openCustomizeBtn" class="utility-pill utility-pill--ghost" type="button">
+        <span>✏️ ปรับแต่งจดหมาย & ใส่เพลงเอง</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sealed Letter Intro Overlay ("ตรีมจดหมาย — เปิดมามีเพลงให้ฟัง") -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelopeHeading">
+    <div class="envelope-backdrop"></div>
+    <div class="envelope-stage">
+      <p class="envelope-kicker" id="envelopeToLabel">A LETTER FOR MY FAVORITE PERSON</p>
+
+      <div class="envelope-card" id="envelopeCard">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-lines">
+            <span class="env-date" id="envelopeDateBadge">09 · 02</span>
+            <h1 id="envelopeHeading" class="envelope-title">
+              <span class="script-cap">Y</span>ou too <span class="script-italic">devine</span><br />
+              to just be <span class="bracket-text">[ MINE ]</span>
+            </h1>
+            <p class="envelope-sub-th" id="envelopeSubTh">มีจดหมายเล็กๆ กับเพลงที่ทำให้คิดถึงเธอมาฝากนะ</p>
+          </div>
+
+          <button id="openLetterBtn" class="wax-seal-btn" type="button" aria-label="เปิดจดหมายและเล่นเพลง">
+            <span class="wax-seal-ring"></span>
+            <span class="wax-seal-core">
+              <span class="wax-monogram">♥</span>
+            </span>
+            <span class="wax-cta">เปิดจดหมาย (เปิดเพลง)</span>
+          </button>
+
+          <p class="envelope-hint">กดที่ตราประทับเพื่อเปิดอ่านจดหมายและฟังเพลงคลอไปด้วยกัน</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Burgundy Zine Canvas -->
+  <main class="zine-canvas" id="zineCanvas">
+
+    <!-- PAGE 1: Hero + 3 Monochrome Framed Memories -->
+    <section class="zine-page page-1" id="page1" aria-label="หน้าแรก: ความทรงจำของเรา">
+      <div class="page1-header">
+        <span class="flank-num" id="numLeft">09</span>
+
+        <h2 class="hero-headline" id="heroHeadline">
+          <span class="hero-line-top">
+            <span class="flourish-cap">Y</span><span class="serif-tight">ou too</span>
+            <span class="script-inline" id="heroAccentWord">devine</span>
+          </span>
+          <span class="hero-line-bottom">
+            <span class="serif-tight">to just be</span>
+            <span class="bracket-mine" id="heroBracketWord">[ MINE ]</span>
+          </span>
+        </h2>
+
+        <span class="flank-num" id="numRight">02</span>
+      </div>
+
+      <div class="photo-trio" id="photoTrio">
+        <!-- Photo 1 -->
+        <figure class="photo-frame photo-frame--1">
+          <div class="photo-box">
+            <img id="galleryImg1" alt="Memory photo 1" />
+          </div>
+          <figcaption class="ribbon-tag ribbon-tag--right" id="tag1">our memories</figcaption>
+        </figure>
+
+        <!-- Photo 2 -->
+        <figure class="photo-frame photo-frame--2">
+          <div class="photo-box">
+            <img id="galleryImg2" alt="Memory photo 2" />
+          </div>
+          <figcaption class="ribbon-tag ribbon-tag--bottom-right" id="tag2">my handsome boy</figcaption>
+        </figure>
+
+        <!-- Photo 3 -->
+        <figure class="photo-frame photo-frame--3">
+          <div class="photo-box">
+            <img id="galleryImg3" alt="Memory photo 3" />
+          </div>
+          <figcaption class="ribbon-tag ribbon-tag--top-left" id="tag3">always you</figcaption>
+        </figure>
+      </div>
+
+      <footer class="page1-footer">
+        <span id="madeByText">made with love for you</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: Ribbon Love Letter Centerpiece -->
+    <section class="zine-page page-2" id="page2" aria-label="หน้าที่สอง: ข้อความบอกรัก">
+      <div class="page-meta-row">
+        <span class="meta-muted" id="metaTopLeft">true love</span>
+        <span class="meta-accent" id="metaTopCenter">songs that <strong>remind me</strong> of you</span>
+        <span class="meta-muted" id="metaTopRight">every month</span>
+      </div>
+
+      <div class="ribbon-centerpiece">
+        <!-- Delicate line-art ribbon bow matching reference image -->
+        <svg class="bow-illustration" viewBox="0 0 520 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M256 125 C220 55, 115 28, 92 78 C72 122, 165 142, 245 135" stroke="#B7A8A8" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M245 130 C215 80, 140 58, 125 84 C112 108, 178 124, 242 132" stroke="#CFC4C4" stroke-width="1"/>
+          <path d="M266 125 C304 52, 412 30, 434 78 C452 120, 355 142, 275 135" stroke="#B7A8A8" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M276 130 C306 82, 384 60, 398 84 C410 108, 344 124, 278 132" stroke="#CFC4C4" stroke-width="1"/>
+          <path d="M247 122 C244 138, 250 148, 261 148 C272 148, 278 138, 274 122 C270 112, 251 112, 247 122 Z" stroke="#B7A8A8" stroke-width="1.3"/>
+          <!-- Left flowing tail -->
+          <path d="M248 140 C228 175, 165 215, 112 246 L132 252 L124 270 C180 240, 236 196, 258 148" stroke="#B7A8A8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M245 146 C220 185, 174 222, 128 250" stroke="#D7CECE" stroke-width="0.9"/>
+          <!-- Right flowing tail -->
+          <path d="M272 140 C295 178, 352 218, 412 244 L394 252 L404 268 C345 242, 286 196, 264 148" stroke="#B7A8A8" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M276 146 C302 185, 346 220, 395 249" stroke="#D7CECE" stroke-width="0.9"/>
+        </svg>
+
+        <div class="ribbon-quote-block">
+          <h3 class="ribbon-script-title" id="centerScriptTitle">
+            <span class="line-a"><span class="flourish-g">B</span>oy, i'm so <span class="script-small">in love</span></span>
+            <span class="line-b"><span class="serif-with">with</span> <span class="flourish-y">Y</span><span class="script-ou">ou</span></span>
+          </h3>
+        </div>
+      </div>
+
+      <!-- Heartfelt Thai / English Letter Box tucked neatly inside Page 2 -->
+      <div class="love-note-wrapper">
+        <button id="toggleLoveNoteBtn" class="love-note-toggle" type="button" aria-expanded="true">
+          <span class="seal-mini">✉</span>
+          <span>อ่านข้อความในจดหมาย</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="love-note-paper" id="loveNotePaper">
+          <p class="love-note-salutation" id="noteSalutation">ถึง คนเก่งของเค้า,</p>
+          <p class="love-note-body" id="noteBody">
+            ขอบคุณที่เข้ามาเป็นเรื่องราวที่ดีที่สุดในทุกๆ วันเลยนะ เวลาเปิดเพลงไหนที่ฟังแล้วรู้สึกอบอุ่น ก็นึกถึงหน้าเธอทุกที เลยรวมเพลงพวกนี้ไว้ในจดหมายฉบับนี้ พร้อมท่อนที่อยากให้เธอได้ฟังมากที่สุด — อยู่ด้วยกันไปนานๆ เลยนะ รักเธอมากๆ
+          </p>
+          <p class="love-note-sign" id="noteSign">— จากคนที่รักเธอที่สุด</p>
+        </div>
+      </div>
+
+      <div class="page-meta-row page-meta-row--bottom">
+        <button class="nav-link-btn" data-scroll="#page1" type="button">back</button>
+        <span class="meta-page-ind">page <strong>2</strong> of 3</span>
+        <button class="nav-link-btn" data-scroll="#page3" type="button">next</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Scrollable Vinyl Playlist -->
+    <section class="zine-page page-3" id="page3" aria-label="หน้าที่สาม: เพลย์ลิสต์แผ่นเสียง">
+      <!-- Corner Dusty-Rose Stars matching reference image -->
+      <svg class="corner-star corner-star--left" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,4 63,36 98,38 71,60 80,94 50,74 20,94 29,60 2,38 37,36" fill="#DFB6BA" />
+      </svg>
+      <svg class="corner-star corner-star--right" viewBox="0 0 100 100" aria-hidden="true">
+        <polygon points="50,4 63,36 98,38 71,60 80,94 50,74 20,94 29,60 2,38 37,36" fill="#DFB6BA" />
+      </svg>
+
+      <div class="page3-header">
+        <h2 class="color-heading">
+          <span class="color-sub">You <strong>remind me</strong> of<br />the color</span>
+          <span class="color-script" id="activeColorWord">Blue</span>
+        </h2>
+        <p class="page3-helper">
+          เลื่อนซ้าย-ขวาเพื่อเลือกฟังเพลงทั้งหมด <span id="songCountLabel">8</span> เพลง · กดที่แผ่นเสียงเพื่อเล่น / หยุด
+        </p>
+        <button id="quickAddSongBtn" class="quick-add-song-btn" type="button">
+          ＋ เพิ่มเพลง / เปลี่ยนรูปปกแผ่นเสียง
+        </button>
+      </div>
+
+      <!-- Scroll Controls & Horizontal Vinyl Shelf -->
+      <div class="vinyl-shelf-controls">
+        <button id="shelfPrevBtn" class="shelf-arrow-btn" type="button" aria-label="เลื่อนซ้าย">‹</button>
+        <div class="shelf-scroll-hint">← เลื่อนดูและกดฟังเพลงทั้งหมดได้ →</div>
+        <button id="shelfNextBtn" class="shelf-arrow-btn" type="button" aria-label="เลื่อนขวา">›</button>
+      </div>
+
+      <div class="vinyl-shelf-viewport" id="vinylShelf" tabindex="0" aria-label="รายการแผ่นเสียงเพลงรัก">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <!-- Scroll Dots -->
+      <div class="shelf-dots" id="shelfDots" aria-hidden="true"></div>
+
+      <div class="page-meta-row page-meta-row--bottom">
+        <button class="nav-link-btn" data-scroll="#page2" type="button">back</button>
+        <span class="meta-page-ind">page <strong>3</strong> of 3</span>
+        <button class="nav-link-btn" data-scroll="#page1" type="button">top ↑</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Mini Vinyl Player Bar (always reachable while scrolling) -->
+  <aside class="mini-player" id="miniPlayer" aria-label="ตัวเล่นเพลงย่อ">
+    <div class="mini-disc" id="miniDisc">
+      <div class="mini-disc-center"></div>
+    </div>
+    <div class="mini-info">
+      <div class="mini-title" id="miniTitle">The Color Blue</div>
+      <div class="mini-part" id="miniPart">Chorus · ท่อนฮุค</div>
+    </div>
+    <div class="mini-controls">
+      <button id="miniPrevBtn" class="mini-btn" type="button" title="เพลงก่อนหน้า">‹</button>
+      <button id="miniPlayBtn" class="mini-btn mini-btn--play" type="button" title="เล่น / หยุด">▶</button>
+      <button id="miniNextBtn" class="mini-btn" type="button" title="เพลงถัดไป">›</button>
+    </div>
+    <div class="mini-volume" title="ปรับระดับเสียงเพลง">
+      <button id="miniMuteBtn" class="mini-btn mini-btn--vol" type="button" aria-label="เปิดหรือปิดเสียงเพลง" title="ปิด/เปิดเสียง">🔊</button>
+      <input
+        id="miniVolumeSlider"
+        class="mini-volume-slider"
+        type="range"
+        min="0"
+        max="100"
+        value="80"
+        aria-label="ระดับเสียงเพลง"
+      />
+    </div>
+  </aside>
+
+  <!-- Customize Drawer (Edit letter, upload couple photos, attach own MP3 files & edit section timestamps) -->
+  <div id="customizeDrawer" class="drawer-backdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerHeading">ปรับแต่งจดหมาย & เพลงของเรา</h2>
+          <p class="drawer-sub">เปลี่ยนรูปคู่ ข้อความบอกรัก และอัปโหลดไฟล์ MP3 ของคุณเองได้ทันที</p>
+        </div>
+        <button id="closeCustomizeBtn" class="drawer-close" type="button" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Letter Info -->
+        <div class="drawer-section">
+          <h3>1. ข้อความหน้าปก & จดหมาย</h3>
+          <div class="form-row-2">
+            <label>เลขฝั่งซ้าย (เช่น วัน/เดือน)
+              <input type="text" id="inputNumLeft" maxlength="6" />
+            </label>
+            <label>เลขฝั่งขวา
+              <input type="text" id="inputNumRight" maxlength="6" />
+            </label>
+          </div>
+          <label>คำขึ้นต้นจดหมาย
+            <input type="text" id="inputSalutation" />
+          </label>
+          <label>ข้อความบอกรักในจดหมาย
+            <textarea id="inputNoteBody" rows="4"></textarea>
+          </label>
+          <label>ลงชื่อท้ายจดหมาย
+            <input type="text" id="inputNoteSign" />
+          </label>
+          <label>ข้อความใต้รูปหน้าแรก
+            <input type="text" id="inputMadeBy" />
+          </label>
+        </div>
+
+        <!-- Couple Photos -->
+        <div class="drawer-section">
+          <h3>2. รูปภาพ 3 กรอบ (ระบบปรับเป็นโทนขาว-ดำให้อัตโนมัติ)</h3>
+          <div class="photo-upload-grid">
+            <div class="photo-upload-item">
+              <label>รูปที่ 1 <input type="file" accept="image/*" class="photo-file-input" data-slot="0" /></label>
+              <input type="text" id="inputTag1" placeholder="ป้ายข้อความรูป 1" />
+            </div>
+            <div class="photo-upload-item">
+              <label>รูปที่ 2 <input type="file" accept="image/*" class="photo-file-input" data-slot="1" /></label>
+              <input type="text" id="inputTag2" placeholder="ป้ายข้อความรูป 2" />
+            </div>
+            <div class="photo-upload-item">
+              <label>รูปที่ 3 <input type="file" accept="image/*" class="photo-file-input" data-slot="2" /></label>
+              <input type="text" id="inputTag3" placeholder="ป้ายข้อความรูป 3" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Playlist Manager: Add Unlimited Songs + Custom Cover Photo + Caption + MP3 -->
+        <div class="drawer-section" id="drawerSongManager">
+          <h3>3. จัดการแผ่นเสียง & เพิ่มเพลงได้เรื่อยๆ</h3>
+          <div class="drawer-song-bar">
+            <select id="drawerSongSelect" aria-label="เลือกเพลงที่ต้องการแก้ไข"></select>
+            <button id="addSongBtn" class="btn-add-song" type="button">＋ เพิ่มเพลง</button>
+          </div>
+
+          <div class="drawer-cover-row">
+            <div class="drawer-cover-preview" id="drawerCoverPreview"></div>
+            <div class="drawer-cover-actions">
+              <label class="cover-upload-label">
+                <span>📷 เลือกรูปปกแผ่นเสียง (เพิ่มรูปได้เอง)</span>
+                <input type="file" id="customCoverFileInput" accept="image/*" />
+              </label>
+              <button id="deleteSongBtn" class="btn-danger-ghost" type="button">ลบเพลงนี้</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <label>ชื่อเพลง
+              <input type="text" id="inputSongTitle" placeholder="เช่น เพลงของเรา" />
+            </label>
+            <label>คำบรรยายสั้น / ศิลปิน
+              <input type="text" id="inputSongArtist" placeholder="เช่น Track 09" />
+            </label>
+          </div>
+
+          <label>ข้อความเล็กๆ ใต้แผ่นเสียง
+            <textarea id="inputSongCaption" rows="3" placeholder="ใส่เนื้อเพลงหรือข้อความสั้นๆ ที่อยากให้ขึ้นใต้แผ่นเสียง..."></textarea>
+          </label>
+
+          <div class="form-row-2">
+            <label>คำสีประจำเพลง (หัวข้อหน้า 3)
+              <input type="text" id="inputSongColor" placeholder="เช่น Blue, Rose" />
+            </label>
+            <label>เริ่มเล่นที่วินาที (เลือกท่อน)
+              <input type="number" id="inputSongStartTime" min="0" step="1" value="0" />
+            </label>
+          </div>
+
+          <label class="file-drop-label">
+            <span id="drawerAudioStatus">🎵 เลือกไฟล์เพลงจากเครื่อง (.mp3 / .wav / .m4a)</span>
+            <input type="file" id="customAudioFileInput" accept="audio/*" />
+          </label>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="resetDefaultsBtn" class="btn-secondary" type="button">รีเซ็ตค่าเริ่มต้น</button>
+        <button id="saveCustomizeBtn" class="btn-primary" type="button">บันทึกการเปลี่ยนแปลง</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
